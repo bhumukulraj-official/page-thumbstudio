@@ -1,0 +1,128 @@
+{
+  "repoName": "page-thumbstudio",
+  "lane": "page",
+  "productName": "ThumbStudio",
+  "displayTitle": "ThumbStudio - YouTube Thumbnail Editor",
+  "sourceFolder": "nestlancer-documentation/projects/36-thumbmagic-ai",
+  "stage": "planning",
+  "seedStatus": "not_seeded",
+  "notes": [
+    "Copied from the planning pack. No quote has been issued, no payment has been received, and no delivery has been accepted.",
+    "Request budget on the studio API is paise. Quote line items are rupees. Payment amounts are paise.",
+    "Assign a real Nestlancer client account before writing seed JSON. Do not mark this project completed in seed until handover evidence exists."
+  ],
+  "request": {
+    "title": "ThumbStudio - YouTube Thumbnail Editor",
+    "description": "YouTubers need a repeatable title layout they can export without a designer. The original business claims are supplied assumptions, not independently validated market statistics.",
+    "buildConcept": "A title is placed on canvas presets and exported as PNG, with length and contrast warnings. No generated image.",
+    "intendedBuyer": "YouTuber / Podcast",
+    "clientAccount": null,
+    "category": "design",
+    "currency": "INR",
+    "budget": {
+      "proposedRupees": 13000,
+      "proposedPaise": 1300000,
+      "minPaise": 1300000,
+      "maxPaise": 1300000,
+      "flexible": false
+    },
+    "requirements": [
+      "F1: Enter a title and optional subtitle. Upload an image the client owns, or pick a solid background.",
+      "F2: Place the text on one of three layout presets on a canvas.",
+      "F3: Edit font size, color, and position.",
+      "F4: Export PNG. Warn if the title exceeds the preset length or if text and background colors are too close."
+    ],
+    "timeline": null
+  },
+  "quote": {
+    "status": "not_issued",
+    "currency": "INR",
+    "taxPercentage": null,
+    "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
+    "totalRupees": 13000,
+    "totalPaise": 1300000,
+    "pilotLabel": "single-business MVP",
+    "lineItems": [
+      {
+        "description": "Brief, prototype and provider feasibility",
+        "quantity": 1,
+        "unitPriceRupees": 2600,
+        "unitPricePaise": 260000
+      },
+      {
+        "description": "Implement the approved pilot workflow",
+        "quantity": 1,
+        "unitPriceRupees": 7150,
+        "unitPricePaise": 715000
+      },
+      {
+        "description": "Acceptance tests and defect corrections",
+        "quantity": 1,
+        "unitPriceRupees": 1950,
+        "unitPricePaise": 195000
+      },
+      {
+        "description": "Deployment instructions and handover",
+        "quantity": 1,
+        "unitPriceRupees": 1300,
+        "unitPricePaise": 130000
+      }
+    ],
+    "schedule": {
+      "label": "50/50",
+      "advance": {
+        "when": "accepted quote/agreement",
+        "rupees": 6500,
+        "paise": 650000
+      },
+      "final": {
+        "when": "agreed final review gate",
+        "rupees": 6500,
+        "paise": 650000
+      }
+    },
+    "revisionsIncluded": null,
+    "requiresContract": null,
+    "validUntil": null,
+    "excludedScope": "Image generation, live YouTube A/B testing, likeness cloning, CTR prediction. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification."
+  },
+  "delivery": {
+    "status": "not_started",
+    "truthfulDescription": "proposed ThumbStudio pilot for YouTuber / Podcast",
+    "gates": [
+      {
+        "id": "M1",
+        "name": "M1 — scope feasibility",
+        "evidence": "F1 inputs, sample data, access/permissions and provider sandbox success",
+        "clientApproval": "Owner approves bounded scope and baseline fixtures",
+        "status": "pending"
+      },
+      {
+        "id": "M2",
+        "name": "M2 — reviewable pilot",
+        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
+        "status": "pending"
+      },
+      {
+        "id": "M3",
+        "name": "M3 — handover",
+        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "clientApproval": "Named signatory records final acceptance",
+        "status": "pending"
+      }
+    ],
+    "goNoGo": [
+      "The warning is title length and color contrast, not a click prediction.",
+      "No generated images. Only an uploaded file or a solid background."
+    ],
+    "repositoryUrl": null,
+    "deploymentUrl": null,
+    "acceptance": {
+      "signatory": null,
+      "date": null
+    },
+    "paymentsReceived": [],
+    "finalDelivery": null
+  }
+}
