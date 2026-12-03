@@ -1,6 +1,6 @@
 # Product requirements — ThumbStudio
 
-Status: approved for build. Budget envelope: ₹13,000.
+Status: approved for build. Budget envelope: ₹28,500.
 
 ## Business problem
 YouTubers need a repeatable title layout they can export without a designer. The original business claims are supplied assumptions, not independently validated market statistics.

@@ -1,6 +1,6 @@
 # ThumbStudio - YouTube Thumbnail Editor
 
-- Provisional development budget: **₹13,000** (single-business MVP); within the owner's ₹2,000–₹50,000 range. Tax treatment is unconfirmed.
+- Provisional development budget: **₹28,500** (bounded pilot MVP); within the ₹25,000–₹35,000 project range. Tax treatment is unconfirmed.
 - Intended buyer: YouTuber / Podcast. This describes a target persona, not a verified customer.
 - Build concept: A title is placed on canvas presets and exported as PNG, with length and contrast warnings. No generated image.
 - Client preview: seeded screens cover the pilot. No model API and no live provider account.

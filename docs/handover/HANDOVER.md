@@ -1,6 +1,6 @@
 # Handover — ThumbStudio
 
-**Handover checklist. No delivery, payment, source transfer or client acceptance has occurred.** Budget: ₹13,000 provisional, not proof of paid work.
+**Handover checklist. No delivery, payment, source transfer or client acceptance has occurred.** Budget: ₹28,500 provisional, not proof of paid work.
 
 ## Deliverable register
 | Item | Current status | Evidence required |

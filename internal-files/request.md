@@ -23,8 +23,8 @@ A title is placed on canvas presets and exported as PNG, with length and contras
 - **F4:** Export PNG. Warn if the title exceeds the preset length or if text and background colors are too close.
 
 ## Budget the request would carry
-- Proposed: ₹13,000
-- Same amount in paise for `POST /requests`: 1300000
+- Proposed: ₹28,500
+- Same amount in paise for `POST /requests`: 2850000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set
