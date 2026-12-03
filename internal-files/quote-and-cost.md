@@ -28,8 +28,12 @@ Quote line items on the studio API use rupees.
 Image generation, live YouTube A/B testing, likeness cloning, CTR prediction. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Still open before a quote is sent
-- Tax inclusive or exclusive
-- Revisions included
-- Whether a contract signature is required
-- Quote valid-until date
-- Warranty, support, cancellation and IP terms
+
+| Item | Owner | Status | Due gate / build impact |
+|---|---|---|---|
+| TH-01 three preset dimensions/title/subtitle limits | Client operator + Studio lead | Open — blocker | M1; blocks presets/editing/export |
+| TH-02 contrast algorithm/color space/threshold/warning/blocking | Client operator + Studio lead | Open — blocker | M1; blocks warnings |
+| TH-03 upload type/size/dimensions/ownership/retention | Client operator | Open — blocker | M1; blocks uploads |
+| TH-04 font list/size/position bounds/overflow/alignment | Client operator + Studio lead | Open — blocker | M1; blocks editing |
+| TH-05 PNG dimensions/format/quality/retention/fixtures/acceptance signatory | Client owner | Open — blocker | M2/M3; blocks export/acceptance |
+| TH-06 tax inclusive/exclusive, revisions, contract signature, quote validity, warranty, support, cancellation and IP | Studio lead + Client owner | Open — commercial gate | Blocks quote/contract |

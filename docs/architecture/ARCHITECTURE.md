@@ -1,37 +1,50 @@
 # Architecture — ThumbStudio
 
-Status: approved minimal design. No source code, migrations or runtime behavior is claimed to exist.
+Status: proposed minimal design for the ₹28,500 bounded pilot. No source code, migrations or runtime behavior is claimed to exist. Decision records are in `adr/`.
 
 ## Deployment shape and modules
-**Next.js full-stack application with server-side domain modules.** Prefer one deployable business backend to keep the ₹28,500 envelope realistic. Preview stack: `Next.js, Canvas`. Select maintained supported versions during implementation. Build the client preview without a language, speech, vision, or image model. Seeded data must be enough to click through F1–F4 without a provider account.
 
-Modules: identity/configuration → thumbnail, layout, export. UI requests pass through server-side validation and domain permissions before database writes or provider calls. For a worker-only tool, configuration uses an operator-only file/environment, not unnecessary registration screens.
+**One Next.js full-stack application with server-side domain modules and a canvas/PNG rendering library.** Modules: operator identity → title/subtitle/background intake → three preset canvases → font/color/position editing → length/contrast warnings → PNG export → audit. Every mutation passes server-side validation and operator-scope authorization. No image generation, YouTube integration, likeness cloning, A/B testing or CTR prediction module exists.
 
-Data flow: authorized input → validation/limits → persist minimal record → apply domain logic → human review where required → authorized external action/export → persisted outcome. Slow external operations use a bounded job table/worker where necessary. Start with cron or Postgres-backed job records; add Redis/BullMQ only if workflow concurrency/retry demands justify the extra service (the workflow-builder idea may warrant it after measurement).
+Data flow: text + owned image/solid background → preset canvas → style/position version → warning evaluation → PNG export. All operations are synchronous and idempotent by canvas/export version. Uploads are private and ownership-confirmed.
 
-## Conceptual data model
-- `Thumbnail(title,subtitle,layoutId,imageKey,background)`
-- Add stable IDs, created/updated timestamps and owner/business scope to persisted entities; keep personal fields only when required.
-- Job/Event when asynchronous: id, sourceEventId (unique per provider), entityId, state, attempts, nextAttemptAt and sanitized lastError. Replaying the same event must not duplicate an external effect.
-- AuditEntry: actor, action, resource, timestamp, outcome; redact tokens and sensitive bodies.
+## Conceptual data model and access
 
-Storage proposal: **PostgreSQL for business records and job/event state**. Objects are private by default and referenced by key; downloads require authorized expiring links. DB foreign keys and indexes are to be implemented after entity/volume approval, not presumed present. Enforce relationship ownership and unique provider IDs. Store financial values as integer paise with currency; choose exact decimal arithmetic for rates/quantities, and define rounding before invoice/royalty/calorie-independent calculations.
+- `Design(id,businessId,title,subtitle,backgroundType,backgroundColor,assetId,ownershipConfirmed,status,currentVersion)` — Operator read/write; Worker read.
+- `Asset(id,businessId,fileKey,mimeType,size,width,height,ownershipConfirmed,uploadedBy)` — Operator read/create; Worker read. Private file key.
+- `Preset(id,businessId,name,width,height,titleLimit,status,version)` — Operator read/write/approve; Worker read. Exactly three active presets.
+- `Canvas(id,designId,presetId,fontSize,textColor,x,y,alignment,overflowState,version)` — Operator read/write; Worker read.
+- `ExportBatch(id,designId,canvasVersion,exportNumber,status,pngKey,createdBy,createdAt)` — Operator read/create; Worker render. Unique export ID/number.
+- `Warning(id,exportBatchId,kind,value,threshold,result,algorithmVersion)` — Operator read; Worker create.
+- `AuditEntry(actor,action,resource,timestamp,outcome)` — Operator read; service append.
+
+All entities carry stable IDs, business scope and created/updated timestamps. Canvas/export retain exact text, background, style, position and preset versions. Warnings retain algorithm/threshold. Exact constraints/retention are implemented after TH-01 to TH-05 close.
 
 ## State flow and invariants
+
 `draft → laid_out → edited → exported`
 
-Reject actions that do not apply to the current state; use a version/transaction guard on competing mutations. A failed provider action preserves retryable state and visible failure evidence. Finished/approved financial or contractual outputs are versioned rather than silently overwritten. No public publication or irreversible write is triggered merely by displaying a preview.
+- Valid text/background creates `draft`; preset selection: `draft → laid_out` with approved dimensions.
+- Style/position edit: `laid_out → edited`; saving preserves exact values. Reverting is a new version, not a silent overwrite.
+- Export computes warnings from the saved version and creates `exported` only after a valid PNG; failed export leaves `edited` and a retryable export.
+- Re-export of the same version is idempotent and does not duplicate the batch; a new edit creates a new version and preserves prior exports.
+- No state transition generates an image, clones a likeness, runs an A/B test or predicts CTR.
+
+Reject invalid transitions and stale versions. A failed render/export leaves the prior state unchanged and visible for retry.
 
 ## Security and privacy model
-- Default single-business scope. Every resource query checks ownership/membership; role checking alone is insufficient. Explicitly public pages expose only publishable fields.
-- Operator authentication: use one maintained auth mechanism with secure sessions/CSRF protection as applicable. If worker-only, restrict OS/service account and configuration access instead. No phone OTP requirement without a real user need.
-- Store secrets on the server/environment; encrypt long-lived provider tokens and rotate on handover. HTTPS; never ship a service key to browser JavaScript.
-- Validate file type/size and identifiers; sanitize rendered rich text; parameterize DB access; rate-limit public entry points; avoid private-network URL fetching and revalidate redirects/DNS for any URL ingestion.
-- Validate provider webhook signature over the required raw payload; reject stale/replayed events when supported; persist before acknowledging when reliable processing requires it.
-- Use test data before production. Agree retention/deletion, access logs, backup retention and third-party processing consent with the client. Do not put original client screenshots/data in public portfolios.
+
+- Single-operator scope. Every design, asset, canvas and export query checks operator ownership; anonymous access is denied.
+- Use one maintained operator auth mechanism with secure sessions. Worker may render/check/export but cannot edit designs/presets or initiate exports.
+- Validate uploads, text lengths, colors, font/position bounds and preset versions; parameterize database access. Escape rendered text.
+- Store uploads/exports privately and serve authorized downloads. Record audit for design, asset, canvas, warning, export and denied attempts.
+- Use synthetic/owned assets until production approval. Agree retention/backup, asset/font licenses and offboarding before real campaign content.
 
 ## Product-specific safety / design decisions
-- The warning is title length and color contrast, not a click prediction.
-- No generated images. Only an uploaded file or a solid background.
 
-These are proposed guardrails, not signed ADRs. Full OpenAPI, database DDL, exhaustive state diagrams and vendor-specific code contracts are intentionally deferred until approved scope/provider access.
+- Only client-owned uploads or solid backgrounds; no image generation or likeness cloning.
+- Exactly three approved presets with fixed dimensions; no custom canvas sizes.
+- Title-length and contrast warnings use approved deterministic rules and do not silently alter the design.
+- PNG export matches the saved canvas version; no A/B testing or CTR prediction.
+
+These decisions are recorded with Status, Context, Decision and Consequences in `adr/`.

@@ -1,6 +1,6 @@
 # Scope and commercial plan — ThumbStudio
 
-**Approved scope and budget.** Price: **₹28,500**. Scope changes need a written change request.
+**Proposed bounded pilot, pending client acceptance.** Price: **₹28,500**. Scope changes need a written change request. The original request remains in `internal-files/request.md`; this file records the recommended pilot boundary after the delivery review.
 
 ## Included pilot
 1. **F1:** Enter a title and optional subtitle. Upload an image the client owns, or pick a solid background.

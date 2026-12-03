@@ -1,36 +1,51 @@
 # Deployment, integrations and operations — ThumbStudio
 
-Status: approved instructions, not a record of an existing deployment. Runtime: Next.js full-stack application with server-side domain modules. Repository, build commands, provider account IDs and production URLs will be filled from the actual implementation; none are fabricated.
+Status: **proposed runbook, not a record of an existing deployment**. No source repository, host, database, private upload/export storage or production URL exists yet. Runtime: one Next.js full-stack application with server-side modules, a canvas/PNG rendering library and PostgreSQL. Exact commands and variable names below are proposed and must be pinned to the implementation at M1.
 
 ## Client-owned prerequisites
-Confirm domain/hosting owner, least-privileged database/storage accounts, budget cap, billing owner, integration permissions, test contact/data and one escalation contact. Preview stack: `Next.js, Canvas`. These are not evidence that credentials, credits or production access already exist.
+
+- One Node.js-supported host/managed Next.js environment with HTTPS, one PostgreSQL database, private uploaded-image/PNG-export storage and the approved licensed fonts.
+- Client operator/studio lead supplies three preset dimensions and title/subtitle length limits (TH-01), contrast algorithm/color space/threshold/warning/blocking behavior (TH-02), upload type/size/dimensions/ownership confirmation/retention (TH-03), font list/size/position bounds/text overflow/alignment behavior (TH-04), PNG dimensions/format/quality/export retention, representative fixtures and acceptance signatory.
+- No image generation, YouTube integration, likeness cloning, A/B testing or CTR prediction account is required. The client pays hosting/storage/font licensing directly.
 
 ## Provider-specific readiness
-- The warning is title length and color contrast, not a click prediction.
-- No generated images. Only an uploaded file or a solid background.
 
-Use provider sandboxes until account review is complete. Write down approved scopes, callback/webhook URL, secret rotation procedure, rate/usage limits, account recovery owner and recurring fee in the actual handover. A provider failure must not be converted into fake successful output. If unsupported, agree a manual/import fallback and revised scope.
+There is no live outside provider. Before activation, verify title/subtitle/background intake, three presets, font/color/position editing, length/contrast warnings and PNG export with synthetic assets. Confirm no image generation, YouTube call, likeness cloning, A/B testing or CTR prediction occurs. Any future AI/media/YouTube integration needs a new ADR, integration contract, asset/likeness review and scope/price decision.
 
 ## Environment separation
-Separate development, staging and production credentials and databases. Minimum configuration categories (exact variable names are implementation-defined): app origin, database connection, auth/session secret if web app, private object storage where used, provider credentials/webhook secret, job schedule and usage cap. Never commit real secrets, customer files or live tokens. Provide a redacted .env.example in the eventual source handover.
 
-## Deployment sequence
-1. Pin supported dependencies/lockfile and test on the selected runtime. Use the simplest hosting arrangement that supports the actual worker duration, cron, WebSockets and storage needs; serverless is not automatically suitable for long backup or telephony jobs.
-2. Provision scoped database/storage, restrict network access, configure HTTPS/domain and secret management. Back up before migrations; run forward-compatible migrations using a controlled account.
-3. Deploy staging, run F1–F4 smoke and failure tests, and verify provider sandbox callbacks. Confirm raw-body handling for signed callbacks when required.
-4. Configure job scheduling/retries, alert recipient, retention and spending limits. Client explicitly approves third-party charges before activation.
-5. Deploy production only after approval. Run authorized smoke check and capture version, migration and result. Keep a previous working release for rollback; schema rollback may require a forward fix or restore, not a blind downgrade.
+Use separate synthetic development, staging and production operators, databases and upload/export prefixes. Proposed configuration names (final names are implementation-defined and must appear in a redacted `.env.example`):
 
-## Backups and recovery
-Daily encrypted DB/configuration backup for persistent data; private object retention/versioning where files are used. Confirm retention and restore ownership before launch; proposed baseline is seven daily copies, not an agreed SLA. Restore at least one isolated sample before acceptance and after material schema changes. Recovery targets and acceptable data loss require client agreement. Never test restore over production first.
+- `APP_ORIGIN`, `DATABASE_URL`, `SESSION_SECRET` — application origin, PostgreSQL and operator session.
+- `PRESET_DIMENSIONS_JSON`, `TITLE_MAX_CHARS`, `SUBTITLE_MAX_CHARS` — approved canvas/text limits.
+- `CONTRAST_ALGORITHM`, `CONTRAST_COLOR_SPACE`, `CONTRAST_THRESHOLD`, `CONTRAST_WARNING_MODE` — warning/blocking behavior.
+- `UPLOAD_ALLOWED_TYPES`, `UPLOAD_MAX_BYTES`, `UPLOAD_MAX_DIMENSIONS`, `UPLOAD_OWNERSHIP_REQUIRED=true`, `UPLOAD_RETENTION_DAYS` — private uploads.
+- `FONT_LIST`, `FONT_LICENSE_REF`, `FONT_SIZE_BOUNDS`, `TEXT_POSITION_BOUNDS`, `TEXT_OVERFLOW_POLICY`, `TEXT_ALIGNMENT_RULE` — text editing.
+- `PNG_EXPORT_DIMENSIONS`, `PNG_FORMAT`, `PNG_QUALITY`, `EXPORT_STORAGE_DIR` or `EXPORT_BUCKET`, `EXPORT_RETENTION_DAYS`, `BACKUP_RETENTION_DAYS`, `LOG_LEVEL` — private export, retention and sanitized logging.
+
+Never commit real uploads, unlicensed assets/fonts, exported thumbnails, credentials or session secrets. Use synthetic/owned assets until production retention/access is approved.
+
+## Proposed commands and deployment sequence
+
+1. Pin Node.js, canvas/PNG libraries and approved fonts in the lockfile/image. Install with `npm ci`, run checks with `npm test` and build with `npm run build`.
+2. Provision PostgreSQL and private upload/export storage. Back up before migration, then apply the controlled migration (proposed `npx prisma migrate deploy`). Restrict network, database and storage access.
+3. Deploy staging with `npm run start` behind HTTPS. Run F1–F4 smoke and failure cases: invalid upload/ownership, over-length text, contrast failure, font/position/overflow and failed PNG export.
+4. Verify title/subtitle/owned-image/solid background, three preset dimensions, font/color/position editing, length/contrast warnings and PNG dimensions/format/quality. Replay export and confirm no duplicate/corrupt file; confirm no image generation/YouTube/likeness/A-B/CTR call.
+5. Deploy production only after client approval. Record version, migration, preset/font/export versions and smoke result. Keep the previous release for rollback; schema rollback may require a forward fix or restore.
+
+## Backups, retention and recovery ownership
+
+The client operator/technical contact owns database/upload/export backups and asset/export retention. Proposed baseline until TH-03/TH-05 close: daily encrypted PostgreSQL and private-asset backups with seven daily copies, stored separately from production credentials. Restore at least one isolated sample before M3 and after material schema changes. Upload/preset/font/edit/export retention and deletion require written agreement. Recovery point/time and acceptable data loss are not sold as an SLA.
 
 ## Monitoring and cost control
-Observe application failures, failed/old jobs, provider error/rate-limit count, latency, storage growth and service usage/spend; alert through one client-approved channel without personal payloads or secrets. Worker tools report last successful run. Set bounded retries with exponential backoff and stop after repeated permanent failures for operator review. Pause expensive features at the approved budget cap.
+
+Observe upload/render failures, contrast/length warnings, export failures, storage growth, database health and backup age. Alert through one client-approved channel without uploaded images or secrets. No external per-render provider cost exists; hosting/storage/font licensing spend remains under the client-approved cap.
 
 ## Minimal incident runbook
-- Provider outage/expired token: pause external writes, preserve queued work, notify owner, rotate/re-authorize and replay idempotently after recovery.
-- Incorrect generated/calculated output: disable publication, retain version/audit evidence, obtain human correction and identify affected records.
-- Data exposure: revoke affected access/keys, stop public shares, preserve sanitized evidence and notify the responsible client contact; follow client-approved legal response process.
-- Bad deploy/data issue: stop jobs, compare version/migration, roll application back only if schema-compatible; otherwise forward fix or isolated restore with approval.
 
-Support contact, production URLs, actual commands, health path, observability destination and recovery test results are required at handover and currently **not supplied**.
+- **Incorrect preset/render/export:** stop export, preserve preset/font/render versions, obtain operator correction and identify affected thumbnails; never silently change approved dimensions/fonts.
+- **Asset ownership/likeness/exposure:** remove affected public assets/access, preserve sanitized evidence and notify the operator/owner under the approved response process.
+- **Bad deploy/migration:** stop writes, compare version/migration, roll back only if schema-compatible; otherwise forward-fix or restore with approval.
+- **Storage/database outage:** keep thumbnails unexported, preserve retryable state and reconcile export IDs after recovery.
+
+Support contact, production URL, actual commands, health path, observability destination and recovery test results are required at handover and currently **not supplied**.
